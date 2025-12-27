@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>For My Princess 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow:hidden;
+  background:#fff;
+}
+
+/* ===== PAGE ===== */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transform:translateX(40px);
+  transition:all .8s ease;
+  pointer-events:none;
+}
+.page.active{
+  opacity:1;
+  transform:translateX(0);
+  pointer-events:auto;
+}
+
+/* ===== PAGE 1 ===== */
+#page1{
+  background:linear-gradient(135deg,#ffd6e8,#fff);
+}
+button{
+  margin-top:18px;
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:#ff5f9e;
+  color:#fff;
+  font-size:16px;
+}
+
+/* ===== PAGE 2 – TÂM THƯ ===== */
+#page2{
+  background:linear-gradient(135deg,#ffe0ef,#fff6fa);
+  position:relative;
+}
+.cat{
+  font-size:28px;
+}
+#lineText{
+  font-size:18px;
+  color:#444;
+  min-height:48px;
+  margin:12px 18px;
+  line-height:1.5;
+  transition:opacity .6s ease;
+}
+
+/* ===== HEART ===== */
+.heart{
+  position:absolute;
+  color:rgba(255,105,180,.25);
+  animation:float 8s infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:0}
+  20%{opacity:1}
+  to{transform:translateY(-20vh);opacity:0}
+}
+
+/* ===== IMAGES ===== */
+.images{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:10px;
+}
+.images img{
+  width:70px;
+  height:70px;
+  border-radius:14px;
+  object-fit:cover;
+  opacity:0;
+  animation:imgFade 2s forwards;
+}
+@keyframes imgFade{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* ===== PAGE 3 ===== */
+#page3{
+  background:linear-gradient(135deg,#ffdde8,#fff);
+}
+.final{
+  font-size:18px;
+  color:#ff4081;
+  line-height:1.6;
+  padding:0 16px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  h1{font-size:22px}
+  p{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 ÂM THANH -->
+<audio id="typingSound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8bfa0a48d8.mp3">
+</audio>
+
+<!-- ===== PAGE 1 ===== -->
+<div class="page active" id="page1">
+  <h1>💌 Một món quà nhỏ</h1>
+  <p>Dành cho người anh yêu nhất</p>
+  <button onclick="goPage(2);startTyping()">Mở ra 💖</button>
+</div>
+
+<!-- ===== PAGE 2 ===== -->
+<div class="page" id="page2">
+  <div class="cat">🐱🐾🐱</div>
+  <div id="lineText"></div>
+
+  <div class="images">
+    <img src="data:image/jpeg;base64,0JSUNjJBRZHbRlAhhraBvYSHC0UEOSTZaiYdSiROGhyr2VdDnNjLH6zMb2JfQ2/o...">
+    <img src="data:image/jpeg;base64,0JSUNjJBRZHbRlAhhraBvYSHC0UEOSTZaiYdSiROGhyr2VdDnNjLH6zMb2JfQ2/o...">
+    <img src="data:image/jpeg;base64,0JSUNjJBRZHbRlAhhraBvYSHC0UEOSTZaiYdSiROGhyr2VdDnNjLH6zMb2JfQ2/o...">
+    <img src="data:image/jpeg;base64,0JSUNjJBRZHbRlAhhraBvYSHC0UEOSTZaiYdSiROGhyr2VdDnNjLH6zMb2JfQ2/o...">
+  </div>
+</div>
+
+<!-- ===== PAGE 3 ===== -->
+<div class="page" id="page3">
+  <h1>🎂 Happy Birthday 🎂</h1>
+  <p class="final">
+    Gửi công chúa của anh 💖<br>
+    Chúc em luôn hạnh phúc<br>
+    Cảm ơn em đã đến bên anh<br>
+    Anh yêu em rất nhiều 🐱
+  </p>
+</div>
+
+<script>
+/* HEART */
+for(let i=0;i<15;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=12+Math.random()*16+"px";
+  h.style.animationDelay=Math.random()*5+"s";
+  document.body.appendChild(h);
+}
+
+/* PAGE */
+function goPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  setTimeout(()=>document.getElementById("page"+n).classList.add("active"),100);
+}
+
+/* TYPE */
+const lines=[
+"Gửi công chúa của anh 🐱",
+"Cảm ơn em vì đã ở bên anh",
+"yêu anh suốt 1 năm qua.",
+"Có em là điều may mắn nhất đời anh.",
+"Đối với anh, em là tuyệt vời nhất 💖",
+"em là tất cả, là người anh yêu nhất.",
+"Hôm nay 27/12 là sinh nhật em 🎂",
+"cũng là ngày anh bước vào đời em.",
+"Anh biết anh chưa hoàn hảo...",
+"nhưng anh sẽ yêu em bằng tất cả.",
+"Hãy tiếp tục ở bên anh nhé 🐾",
+"Yêu em ❤️"
+];
+
+let l=0,c=0;
+const text=document.getElementById("lineText");
+const sound=document.getElementById("typingSound");
+
+function showLine(){
+  text.style.opacity=1;
+  text.innerHTML="";
+  function type(){
+    if(c<lines[l].length){
+      text.innerHTML+=lines[l][c++];
+      sound.currentTime=0;
+      sound.play();
+      setTimeout(type,45);
+    }else{
+      setTimeout(()=>{
+        text.style.opacity=0;
+        setTimeout(()=>{
+          c=0;l++;
+          if(l>=lines.length){goPage(3);return;}
+          showLine();
+        },700);
+      },1200);
+    }
+  }
+  type();
+}
+function startTyping(){l=0;c=0;showLine();}
+</script>
+
+</body>
+</html>
